@@ -1,0 +1,154 @@
+.detail-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.white {
+  background: #ffffff;
+}
+
+.detail-content {
+  padding: 36rpx 32rpx 60rpx;
+}
+
+.status-block {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 28rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 12rpx 32rpx rgba(15, 23, 42, 0.05);
+}
+
+.status-icon {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 24rpx;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 48rpx;
+  text-align: center;
+}
+
+.status-block.cancelled .status-icon {
+  background: #999999;
+}
+
+.status-title {
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.status-desc {
+  margin-top: 8rpx;
+  color: #999999;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.pickup-code {
+  margin-top: 0;
+  height: 92rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  color: #111827;
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 92rpx;
+  text-align: center;
+}
+
+.item-card,
+.info-card {
+  margin-top: 24rpx;
+  padding: 30rpx 28rpx;
+}
+
+.detail-item {
+  display: flex;
+  gap: 20rpx;
+  padding-bottom: 28rpx;
+  margin-bottom: 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.item-image {
+  flex: 0 0 128rpx;
+  width: 128rpx;
+  height: 104rpx;
+  border-radius: 14rpx;
+  background: #f4f4f4;
+}
+
+.item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.item-name {
+  color: #111827;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.item-meta {
+  margin-top: 14rpx;
+  color: #999999;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.item-price,
+.total {
+  color: #333333;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.total {
+  text-align: right;
+}
+
+.info-card view {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 18rpx 0;
+  color: #666666;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.info-card text:last-child {
+  flex: 1;
+  color: #333333;
+  text-align: right;
+  word-break: break-all;
+}
+
+.cancel-button {
+  width: 342rpx;
+  margin: 38rpx auto 0;
+  height: 88rpx;
+  border-radius: 44rpx;
+  border: 2rpx solid #dddddd;
+  background: #ffffff;
+  color: #666666;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 88rpx;
+  text-align: center;
+}
+
+.cancel-button.disabled {
+  opacity: 0.72;
+}

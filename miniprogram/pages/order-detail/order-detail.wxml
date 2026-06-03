@@ -1,0 +1,38 @@
+<view class="detail-page">
+  <view class="status-bar white"><text>9:41</text><view class="system-icons"><view class="signal-bars"></view><view class="wifi-dot"></view><view class="battery"></view></view></view>
+  <view class="nav-bar white"><button class="nav-back" bindtap="goBack">‹</button><text class="nav-title">预订记录</text></view>
+
+  <view wx:if="{{order}}" class="detail-content">
+    <view class="status-block {{order.status}}">
+      <view class="status-icon">{{order.status === 'cancelled' ? '×' : '✓'}}</view>
+      <view>
+        <view class="status-title">{{order.status === 'cancelled' ? '已取消' : '预订成功'}}</view>
+        <view class="status-desc">{{order.status === 'cancelled' ? '订单已取消' : '请按时到指定取餐柜取餐'}}</view>
+      </view>
+    </view>
+
+    <view class="pickup-code">{{order.mealType === 'breakfast' ? '早餐' : '午餐'}}-026-126</view>
+
+    <view class="card item-card">
+      <view wx:for="{{order.items}}" wx:key="dishId" class="detail-item">
+        <image class="item-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="item-main">
+          <view>
+            <view class="item-name">{{item.name}}</view>
+            <view class="item-meta">{{order.mealType === 'breakfast' ? '早餐' : '午餐'}} · x{{item.quantity}}</view>
+          </view>
+          <view class="item-price">￥{{item.price}}.00</view>
+        </view>
+      </view>
+      <view class="total">合计 ￥{{order.totalAmount}}.00</view>
+    </view>
+
+    <view class="card info-card">
+      <view><text>订单号</text><text>{{order.id}}</text></view>
+      <view><text>预订日期</text><text>{{order.pickupDate}}</text></view>
+      <view><text>取餐地点</text><text>员工食堂取餐柜</text></view>
+    </view>
+
+    <view wx:if="{{order.status === 'pending_pickup'}}" class="cancel-button {{cancelling ? 'disabled' : ''}}" bindtap="cancelOrder">取消预订</view>
+  </view>
+</view>

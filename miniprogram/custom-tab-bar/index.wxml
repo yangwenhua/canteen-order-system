@@ -1,0 +1,30 @@
+<view class="tab-safe">
+  <view class="tab-shell">
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      class="tab-item {{selected === index ? 'active' : ''}}"
+      data-path="{{item.pagePath}}"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon {{item.iconClass}}">
+        <view wx:if="{{item.iconClass === 'home'}}" class="home-shape"></view>
+        <view wx:if="{{item.iconClass === 'dine'}}" class="dine-shape">
+          <view></view>
+          <text></text>
+        </view>
+        <view wx:if="{{item.iconClass === 'order'}}" class="order-shape">
+          <text></text>
+          <text></text>
+          <text></text>
+        </view>
+        <view wx:if="{{item.iconClass === 'profile'}}" class="profile-shape">
+          <text></text>
+          <text></text>
+        </view>
+      </view>
+      <text>{{item.text}}</text>
+    </view>
+  </view>
+</view>

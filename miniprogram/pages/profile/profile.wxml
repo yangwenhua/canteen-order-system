@@ -1,0 +1,15 @@
+<view class="profile-page">
+  <view class="status-bar"><text>9:41</text><view class="system-icons"><view class="signal-bars"></view><view class="wifi-dot"></view><view class="battery"></view></view></view>
+  <view class="nav-bar"><text class="nav-title">我的</text></view>
+  <view class="profile-card">
+    <view class="avatar"><text>{{avatarText}}</text></view>
+    <view>
+      <view class="name">{{user.name || '内部员工'}}</view>
+      <view class="dept">{{user.department || '员工食堂'}}</view>
+    </view>
+  </view>
+  <view class="menu-list">
+    <button bindtap="goConsumption"><text>消费记录</text><text class="arrow">〉</text></button>
+    <button bindtap="goMessages"><text>消息通知</text><text class="arrow">〉</text></button>
+  </view>
+</view>

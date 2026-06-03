@@ -1,0 +1,12 @@
+<view class="form-page">
+  <view class="status-bar white"><text>9:41</text><view class="system-icons"><view class="signal-bars"></view><view class="wifi-dot"></view><view class="battery"></view></view></view>
+  <view class="nav-bar white"><button class="nav-back" bindtap="goBack">‹</button><text class="nav-title">意见反馈</text></view>
+  <view class="form-card">
+    <view class="form-title">问题与建议</view>
+    <textarea maxlength="300" placeholder="请填写您的意见或问题" bindinput="onContentInput" value="{{content}}"></textarea>
+    <view class="count">{{content.length}}/300</view>
+    <view class="form-title">联系方式</view>
+    <input placeholder="联系方式（选填）" bindinput="onContactInput" value="{{contact}}" />
+    <button loading="{{submitting}}" bindtap="submit">提交反馈</button>
+  </view>
+</view>

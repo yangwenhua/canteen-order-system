@@ -1,0 +1,10 @@
+server/target/
+server/.mvn/
+server/.idea/
+server/uploads/
+admin/dist/
+**/node_modules/
+miniprogram/project.private.config.json
+assets.zip
+*.log
+.DS_Store

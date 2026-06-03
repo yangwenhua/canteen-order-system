@@ -1,0 +1,155 @@
+page {
+  min-height: 100%;
+  background: #f5f7fb;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Source Han Sans CN", sans-serif;
+}
+
+view,
+text,
+input,
+button,
+textarea {
+  box-sizing: border-box;
+}
+
+button {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  line-height: 1;
+  text-align: inherit;
+}
+
+button::after {
+  border: 0;
+}
+
+.page-shell {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.status-bar {
+  height: 94rpx;
+  padding: 42rpx 44rpx 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #333333;
+}
+
+.status-bar > text,
+.status-bar > .system-icons {
+  visibility: hidden;
+}
+
+.system-icons {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.signal-bars {
+  width: 36rpx;
+  height: 24rpx;
+  background: linear-gradient(to top, #333 0 45%, transparent 45%) 0 100% / 6rpx 100% no-repeat,
+    linear-gradient(to top, #333 0 65%, transparent 65%) 10rpx 100% / 6rpx 100% no-repeat,
+    linear-gradient(to top, #333 0 85%, transparent 85%) 20rpx 100% / 6rpx 100% no-repeat,
+    linear-gradient(to top, #333 0 100%, transparent 100%) 30rpx 100% / 6rpx 100% no-repeat;
+}
+
+.wifi-dot {
+  width: 28rpx;
+  height: 20rpx;
+  border: 4rpx solid #333333;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-bottom: 0;
+  border-radius: 28rpx 28rpx 0 0;
+}
+
+.battery {
+  width: 50rpx;
+  height: 24rpx;
+  border: 3rpx solid #333333;
+  border-radius: 6rpx;
+  position: relative;
+}
+
+.battery::before {
+  content: "";
+  position: absolute;
+  right: -8rpx;
+  top: 7rpx;
+  width: 4rpx;
+  height: 8rpx;
+  background: #333333;
+  border-radius: 0 4rpx 4rpx 0;
+}
+
+.battery::after {
+  content: "";
+  position: absolute;
+  left: 4rpx;
+  top: 4rpx;
+  width: 36rpx;
+  height: 10rpx;
+  background: #333333;
+  border-radius: 3rpx;
+}
+
+.nav-bar {
+  height: 88rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.nav-back {
+  position: absolute;
+  left: 40rpx;
+  top: 24rpx;
+  width: 36rpx;
+  height: 40rpx;
+  font-size: 54rpx;
+  line-height: 34rpx;
+  color: #333333;
+}
+
+.nav-capsule {
+  display: none;
+}
+
+.nav-capsule-line {
+  width: 2rpx;
+  height: 36rpx;
+  background: #d8d8d8;
+}
+
+.primary-blue {
+  color: #286cf4;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 14rpx 38rpx rgba(15, 23, 42, 0.06);
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,22 @@
+<view class="survey-page">
+  <view class="status-bar white"><text>9:41</text><view class="system-icons"><view class="signal-bars"></view><view class="wifi-dot"></view><view class="battery"></view></view></view>
+  <view class="nav-bar white"><button class="nav-back" bindtap="goBack">‹</button><text class="nav-title">调查问卷</text></view>
+  <view class="survey-card">
+    <view class="question">您对今日菜品口味是否满意？</view>
+    <view class="option-row">
+      <button wx:for="{{options}}" wx:key="*this" class="{{taste === item ? 'active' : ''}}" data-field="taste" data-value="{{item}}" bindtap="choose">{{item}}</button>
+    </view>
+    <view class="question">您对取餐速度是否满意？</view>
+    <view class="option-row">
+      <button wx:for="{{options}}" wx:key="*this" class="{{speed === item ? 'active' : ''}}" data-field="speed" data-value="{{item}}" bindtap="choose">{{item}}</button>
+    </view>
+    <view class="question">您对食堂卫生是否满意？</view>
+    <view class="option-row">
+      <button wx:for="{{options}}" wx:key="*this" class="{{hygiene === item ? 'active' : ''}}" data-field="hygiene" data-value="{{item}}" bindtap="choose">{{item}}</button>
+    </view>
+    <view class="question">其他建议</view>
+    <textarea maxlength="200" placeholder="可填写您对菜品、服务的建议（选填）" value="{{suggestion}}" bindinput="onSuggestionInput"></textarea>
+    <view class="count">{{suggestion.length}}/200</view>
+    <button class="submit" loading="{{submitting}}" bindtap="submit">提交问卷</button>
+  </view>
+</view>

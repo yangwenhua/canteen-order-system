@@ -1,0 +1,152 @@
+.simple-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding-bottom: 170rpx;
+}
+
+.white {
+  background: #ffffff;
+}
+
+.record-list {
+  padding: 24rpx 32rpx;
+}
+
+.status-tabs {
+  height: 76rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: 0 12rpx 32rpx rgba(15, 23, 42, 0.04);
+}
+
+.status-tabs view {
+  border-radius: 999rpx;
+  color: #6b7280;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 60rpx;
+  text-align: center;
+}
+
+.status-tabs .active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.empty-state {
+  margin-top: 180rpx;
+  color: #999999;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 92rpx;
+  height: 92rpx;
+  margin: 0 auto;
+  border-radius: 32rpx;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 38rpx;
+  font-weight: 800;
+  line-height: 92rpx;
+}
+
+.empty-title {
+  margin-top: 18rpx;
+  font-size: 28rpx;
+}
+
+.empty-state button {
+  width: 220rpx;
+  height: 72rpx;
+  margin: 34rpx auto 0;
+  border-radius: 36rpx;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 28rpx;
+  line-height: 72rpx;
+  text-align: center;
+}
+
+.record-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 12rpx 32rpx rgba(15, 23, 42, 0.05);
+}
+
+.record-head,
+.record-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.record-head {
+  color: #333333;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.status,
+.price {
+  color: #2563eb;
+  font-weight: 800;
+}
+
+.record-card.cancelled .status {
+  color: #9ca3af;
+}
+
+.record-card.completed .status {
+  color: #10b981;
+}
+
+.record-title {
+  color: #111827;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.record-body {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.record-image {
+  flex: 0 0 148rpx;
+  width: 148rpx;
+  height: 118rpx;
+  border-radius: 16rpx;
+  background: #f4f4f4;
+}
+
+.record-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-meta {
+  margin-top: 12rpx;
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.record-count {
+  margin-top: 10rpx;
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.record-foot {
+  margin-top: 24rpx;
+}

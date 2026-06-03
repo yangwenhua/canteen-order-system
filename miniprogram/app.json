@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/order/order",
+    "pages/order-confirm/order-confirm",
+    "pages/order-detail/order-detail",
+    "pages/records/records",
+    "pages/feedback/feedback",
+    "pages/menu/menu",
+    "pages/survey/survey",
+    "pages/profile/profile",
+    "pages/consumption/consumption",
+    "pages/messages/messages"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#f6f6f6"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#b8b8b8",
+    "selectedColor": "#2563eb",
+    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订餐"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

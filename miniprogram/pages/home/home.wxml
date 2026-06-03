@@ -1,0 +1,78 @@
+<view class="home-page page-shell">
+  <view class="home-bg"></view>
+  <view class="status-bar">
+    <text>9:41</text>
+    <view class="system-icons">
+      <view class="signal-bars"></view>
+      <view class="wifi-dot"></view>
+      <view class="battery"></view>
+    </view>
+  </view>
+
+  <view class="nav-bar">
+    <text class="nav-title">首页</text>
+  </view>
+
+  <view class="home-head">
+    <view>
+      <text>食堂订餐小程序</text>
+      <view>今日菜谱</view>
+    </view>
+  </view>
+
+  <view class="meal-card card breakfast-card" data-meal="breakfast" bindtap="goOrderWithMeal">
+    <view class="meal-card-head">
+      <view>
+        <text class="meal-label">早餐</text>
+        <view class="meal-time">6:00-8:00 可预订</view>
+      </view>
+      <text class="meal-more">点击订餐 〉</text>
+    </view>
+    <view class="meal-preview">
+      <image mode="aspectFill" src="{{breakfastPreview.image}}"></image>
+      <view>
+        <view class="meal-name">{{breakfastPreview.title}}</view>
+        <view class="meal-desc">{{breakfastPreview.desc}}</view>
+        <view class="meal-tags">
+          <text wx:for="{{breakfastPreview.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="meal-card card lunch-card" data-meal="lunch" bindtap="goOrderWithMeal">
+    <view class="meal-card-head">
+      <view>
+        <text class="meal-label">午餐</text>
+        <view class="meal-time">10:30-12:30 可预订</view>
+      </view>
+      <text class="meal-more">点击订餐 〉</text>
+    </view>
+    <view class="meal-preview">
+      <image mode="aspectFill" src="{{lunchPreview.image}}"></image>
+      <view>
+        <view class="meal-name">{{lunchPreview.title}}</view>
+        <view class="meal-desc">{{lunchPreview.desc}}</view>
+        <view class="meal-tags">
+          <text wx:for="{{lunchPreview.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice-card card">
+    <view class="section-head">
+      <text>食堂公告</text>
+      <text class="more" bindtap="goMessages">更多 〉</text>
+    </view>
+    <view class="notice-list">
+      <view wx:for="{{notices}}" wx:key="id" class="notice-item">
+        <view class="notice-dot"></view>
+        <view class="notice-info">
+          <view class="notice-title">{{item.title}}</view>
+          <view class="notice-date">{{item.date}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

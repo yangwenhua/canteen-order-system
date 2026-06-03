@@ -1,0 +1,35 @@
+<view class="confirm-page">
+  <view class="status-bar white"><text>9:41</text><view class="system-icons"><view class="signal-bars"></view><view class="wifi-dot"></view><view class="battery"></view></view></view>
+  <view class="nav-bar white"><button class="nav-back" bindtap="goBack">‹</button><text class="nav-title">确认订单</text></view>
+
+  <view wx:if="{{order}}" class="confirm-content">
+    <view class="notice">
+      <view>请确认菜品与取餐信息</view>
+      <text>库存会在提交订单时再次校验</text>
+    </view>
+    <view class="card order-card">
+      <view wx:for="{{order.items}}" wx:key="dishId" class="order-item">
+        <image class="item-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="item-main">
+          <view>
+            <view class="item-name">{{item.name}}</view>
+            <view class="item-meta">x{{item.quantity}}</view>
+          </view>
+          <view class="item-price">￥{{item.price}}.00</view>
+        </view>
+      </view>
+      <view class="total-row">
+        <text>共{{order.items.length}}种商品</text>
+        <text>合计 ￥{{order.totalAmount}}.00</text>
+      </view>
+    </view>
+
+    <view class="card info-card">
+      <view><text>取餐类型</text><text>{{order.mealType === 'breakfast' ? '早餐' : '午餐'}}</text></view>
+      <view><text>取餐日期</text><text>{{order.pickupDate}}</text></view>
+      <view><text>取餐柜</text><text>{{order.mealType === 'breakfast' ? '早餐' : '午餐'}}-026-126</text></view>
+    </view>
+  </view>
+
+  <view class="submit-bar {{submitting ? 'disabled' : ''}}" bindtap="submitOrder">提交订单</view>
+</view>

@@ -1,0 +1,30 @@
+<view class="menu-page">
+  <view class="menu-header">
+    <button class="nav-back" bindtap="goBack">‹</button>
+    <view class="date">{{date}}</view>
+    <view class="title">每日菜谱</view>
+    <view class="en">今日早餐、午餐菜品一览</view>
+  </view>
+  <view class="paper card">
+    <view class="meal-title">
+      <text>早餐</text>
+      <view>适合早间取餐</view>
+    </view>
+    <view class="dish-grid">
+      <view wx:for="{{breakfast}}" wx:key="name" class="menu-dish">
+        <view class="dish-img"><image src="{{item.image}}" mode="aspectFill"></image></view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+    <view class="meal-title lunch">
+      <text>午餐</text>
+      <view>当日午餐发布菜品</view>
+    </view>
+    <view class="dish-grid">
+      <view wx:for="{{lunch}}" wx:key="name" class="menu-dish">
+        <view class="dish-img"><image src="{{item.image}}" mode="aspectFill"></image></view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>

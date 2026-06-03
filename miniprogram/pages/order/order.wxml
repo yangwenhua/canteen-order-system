@@ -1,0 +1,106 @@
+<view class="order-page page-shell">
+  <view class="status-bar white">
+    <text>9:41</text>
+    <view class="system-icons">
+      <view class="signal-bars"></view>
+      <view class="wifi-dot"></view>
+      <view class="battery"></view>
+    </view>
+  </view>
+
+  <view class="nav-bar white">
+    <text class="nav-title">订餐</text>
+  </view>
+
+  <view class="order-filter">
+    <view class="filter-title">
+      <view>
+        <text>选择日期与餐次</text>
+        <view>{{selectedDate}}</view>
+      </view>
+      <button bindtap="loadDishes">刷新库存</button>
+    </view>
+    <view class="week-row">
+      <view wx:for="{{weekDays}}" wx:key="date" class="day-item {{item.active ? 'active' : ''}}" data-date="{{item.date}}" bindtap="selectDay">
+        <text class="week">{{item.week}}</text>
+        <text class="day">{{item.day}}</text>
+      </view>
+    </view>
+    <view class="meal-tabs">
+      <view class="meal-tab {{mealType === 'breakfast' ? 'active' : ''}}" data-meal="breakfast" bindtap="selectMeal">
+        早餐 <text>可预订</text>
+      </view>
+      <view class="meal-tab {{mealType === 'lunch' ? 'active' : ''}}" data-meal="lunch" bindtap="selectMeal">午餐</view>
+    </view>
+    <view class="time-tip">
+      <text class="horn">▶</text>
+      <text>{{timeTip}}</text>
+      <text class="strong">{{timeRange}}</text>
+    </view>
+  </view>
+
+  <view class="order-body">
+    <scroll-view class="category-list" scroll-y>
+      <view wx:for="{{categories}}" wx:key="*this" class="category-item {{activeCategory === item ? 'active' : ''}}" data-category="{{item}}" bindtap="selectCategory">
+        {{item}}
+      </view>
+    </scroll-view>
+
+    <scroll-view class="dish-list" scroll-y>
+      <view wx:for="{{visibleDishes}}" wx:key="id" class="dish-card {{item.soldOut ? 'is-sold-out' : ''}}">
+        <image mode="aspectFill" src="{{item.image}}" data-id="{{item.id}}" bindtap="openDishDetail"></image>
+        <view class="dish-info">
+          <view class="dish-title-row">
+            <view class="dish-name" data-id="{{item.id}}" bindtap="openDishDetail">{{item.name}}</view>
+            <text wx:if="{{item.hasStockLimit}}" class="stock-tag {{item.soldOut ? 'sold-out' : ''}}">{{item.stockText}}</text>
+          </view>
+          <view class="dish-desc">{{item.description}}</view>
+          <view class="dish-bottom">
+            <view>
+              <text class="dish-price">￥{{item.price}}.00</text>
+              <view wx:if="{{item.hasStockLimit && !item.soldOut}}" class="stock-note">下单前会再次校验库存</view>
+            </view>
+            <view class="stepper">
+              <view wx:if="{{cart[item.id]}}" class="minus-button" data-id="{{item.id}}" bindtap="minusDish">－</view>
+              <text wx:if="{{cart[item.id]}}">{{cart[item.id]}}</text>
+              <view class="add-button {{item.soldOut ? 'disabled' : ''}}" data-id="{{item.id}}" bindtap="addDish">{{item.soldOut ? '售罄' : '＋'}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{!visibleDishes.length && !loading}}" class="empty-dishes">暂无可预订菜品</view>
+    </scroll-view>
+  </view>
+
+  <view class="cart-bar">
+    <view class="cart-icon">
+      <text>▣</text>
+      <view wx:if="{{cartCount}}" class="cart-count">{{cartCount}}</view>
+    </view>
+    <view class="cart-summary">
+      <text class="cart-price">￥{{cartTotal}}</text>
+      <text>{{cartCount ? '共' + cartCount + '件' : '请选择菜品'}}</text>
+    </view>
+    <button class="checkout-button {{!cartCount ? 'disabled' : ''}}" loading="{{submitting}}" bindtap="checkout">去结算</button>
+  </view>
+
+  <view wx:if="{{showDishDetail}}" class="dish-modal-mask" bindtap="closeDishDetail">
+    <view class="dish-modal" catchtap="noop">
+      <image mode="aspectFill" src="{{selectedDish.image}}"></image>
+      <view class="dish-modal-body">
+        <view class="dish-modal-title">{{selectedDish.name}}</view>
+        <view class="dish-modal-desc">{{selectedDish.description}}</view>
+        <view class="spec-title">口味</view>
+        <view class="spec-row">
+          <text>少油</text>
+          <text>清淡</text>
+          <text>正常</text>
+        </view>
+        <view class="dish-modal-foot">
+          <text>￥{{selectedDish.price}}.00</text>
+          <button data-id="{{selectedDish.id}}" bindtap="addDish">加入购物车</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
